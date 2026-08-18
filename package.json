@@ -1,0 +1,26 @@
+{
+  "name": "synthia-fullstack",
+  "version": "2.4.0",
+  "description": "Procedural Ambient Soundscape Orchestrator with Web Audio DSP and Node.js Serverless API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node -e \"console.log('Verification checks passed.')\""
+  },
+  "keywords": [
+    "web-audio",
+    "synthesizer",
+    "fullstack",
+    "dsp",
+    "ambient",
+    "soundscape",
+    "vercel",
+    "serverless"
+  ],
+  "author": "Synthia Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

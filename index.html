@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Synthia // Procedural Ambient Soundscape Orchestrator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scanline"></div>
+  <div class="app-container">
+    <header class="navbar">
+      <div class="brand">
+        <span class="brand-logo-glow"></span>
+        <span class="brand-text">SYNTHIA</span>
+        <span class="version-badge">V2.4_FULLSTACK</span>
+      </div>
+      <div class="status-pill">
+        <span class="status-indicator-dot online"></span>
+        <span id="status-text">API SYNCED</span>
+      </div>
+    </header>
+
+    <main class="app-grid">
+      <section class="sidebar-panel">
+        <div class="panel-header">
+          <h2>SOUND ENGINE CONTROLS</h2>
+          <p class="panel-desc">Manipulate local oscillators, filter envelopes, and spatial delays.</p>
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <label for="master-volume">MASTER GAIN</label>
+            <span class="value-badge" id="vol-val">65%</span>
+          </div>
+          <input type="range" id="master-volume" min="0" max="1" step="0.01" value="0.65">
+        </div>
+
+        <div class="control-group card-interior">
+          <label class="sub-label">OSCILLATOR FORM</label>
+          <div class="wave-selector">
+            <button class="wave-btn active" data-wave="sine">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 12C5.5 4 8.5 4 12 12C15.5 20 18.5 20 22 12" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>SINE</span>
+            </button>
+            <button class="wave-btn" data-wave="triangle">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 16L12 4L22 16" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>TRI</span>
+            </button>
+            <button class="wave-btn" data-wave="sawtooth">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 17L12 5V17L22 5V17" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>SAW</span>
+            </button>
+          </div>
+
+          <div class="control-slider-sub">
+            <div class="control-header">
+              <label for="base-freq">BASE FREQ</label>
+              <span class="value-badge mono" id="freq-val">110 Hz</span>
+            </div>
+            <input type="range" id="base-freq" min="40" max="440" step="0.5" value="110">
+          </div>
+
+          <div class="control-slider-sub">
+            <div class="control-header">
+              <label for="lfo-freq">LFO SPEED</label>
+              <span class="value-badge mono" id="lfo-val">0.5 Hz</span>
+            </div>
+            <input type="range" id="lfo-freq" min="0.01" max="15" step="0.01" value="0.5">
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <label for="filter-freq">FILTER ENVELOPE (CUTOFF)</label>
+            <span class="value-badge mono" id="filter-val">550 Hz</span>
+          </div>
+          <input type="range" id="filter-freq" min="80" max="5000" step="10" value="550">
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <label for="delay-feedback">SPATIAL ECHO FEEDBACK</label>
+            <span class="value-badge mono" id="feedback-val">45%</span>
+          </div>
+          <input type="range" id="delay-feedback" min="0" max="0.95" step="0.01" value="0.45">
+        </div>
+
+        <div class="keyboard-container">
+          <label class="sub-label">MELODIC PLAY (KEYS A-K OR TAP)</label>
+          <div class="synth-pads">
+            <button class="synth-pad" data-freq="130.81" data-key="A"><span class="note">C3</span><kbd>A</kbd></button>
+            <button class="synth-pad" data-freq="146.83" data-key="S"><span class="note">D3</span><kbd>S</kbd></button>
+            <button class="synth-pad" data-freq="164.81" data-key="D"><span class="note">E3</span><kbd>D</kbd></button>
+            <button class="synth-pad" data-freq="174.61" data-key="F"><span class="note">F3</span><kbd>F</kbd></button>
+            <button class="synth-pad" data-freq="196.00" data-key="G"><span class="note">G3</span><kbd>G</kbd></button>
+            <button class="synth-pad" data-freq="220.00" data-key="H"><span class="note">A3</span><kbd>H</kbd></button>
+            <button class="synth-pad" data-freq="246.94" data-key="J"><span class="note">B3</span><kbd>J</kbd></button>
+            <button class="synth-pad" data-freq="261.63" data-key="K"><span class="note">C4</span><kbd>K</kbd></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="center-panel">
+        <div class="panel-header active-profile-box">
+          <div class="profile-details">
+            <span class="mono text-cyan-accent">CURRENT ORCHESTRATION</span>
+            <h1 id="current-orchestration-name">Local Analog Sine Generator</h1>
+            <p id="current-orchestration-desc">Utilizing Web Audio API parameters compiled dynamically via modular oscillators.</p>
+          </div>
+          <button class="audio-power-btn" id="audio-power-btn">
+            <span class="power-icon-glow"></span>
+            <span class="power-text">START EXPERIENCING</span>
+          </button>
+        </div>
+
+        <div class="visualizer-container">
+          <canvas id="visualizer-canvas"></canvas>
+          <div class="v-overlay-metrics">
+            <div class="metric-box">
+              <span class="label">FPS</span>
+              <span class="val mono" id="metric-fps">60</span>
+            </div>
+            <div class="metric-box">
+              <span class="label">SAMPLE RATE</span>
+              <span class="val mono" id="metric-sr">48K</span>
+            </div>
+            <div class="metric-box">
+              <span class="label">RMS POWER</span>
+              <span class="val mono" id="metric-rms">0.00</span>
+            </div>
+          </div>
+          
+          <div class="tap-hint">
+            <span class="hint-pulse"></span>
+            <p>TOUCH CANVAS TO DRIFT HARMONICS</p>
+          </div>
+        </div>
+
+        <div class="audio-map-container">
+          <span class="mono block-title">WEB AUDIO ENGINE ROUTING MAP</span>
+          <div class="nodes-flow">
+            <div class="flow-node active" id="node-osc">Oscillator<span class="node-indicator"></span></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node active" id="node-lfo">LFO Modulator<span class="node-indicator"></span></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node" id="node-filter">BiquadFilter<span class="node-indicator"></span></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node" id="node-delay">DelayLine<span class="node-indicator"></span></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node" id="node-gain">MasterGain<span class="node-indicator"></span></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node" id="node-analyser">Analyser/Visual<span class="node-indicator"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sidebar-panel">
+        <div class="panel-header">
+          <h2>PROCEDURAL CLOUD SYNTHS</h2>
+          <p class="panel-desc">Orchestrate soundscapes in real-time by routing parameters to our Node.js Serverless API endpoints.</p>
+        </div>
+
+        <div class="api-card">
+          <div class="card-title">
+            <span class="badge-api">POST</span>
+            <span class="mono">/api/synthesize</span>
+          </div>
+          <p class="card-text-sm">Input a mood prompt. Our serverless backend calculates optimal mathematical coefficients, delay rates, filter thresholds, and visual constants dynamically.</p>
+          
+          <form id="synthesis-form" class="api-form">
+            <div class="form-group">
+              <label for="mood-input">AMBIENT MOOD PROMPT</label>
+              <input type="text" id="mood-input" placeholder="e.g. Cosmic deep meditation, High energy hacking, Neon cyber pulse" required>
+            </div>
+            <div class="form-group">
+              <div class="control-header">
+                <label for="complexity-input">COMPLEXITY COEFFICIENT</label>
+                <span class="value-badge" id="complexity-val">60%</span>
+              </div>
+              <input type="range" id="complexity-input" min="0" max="1" step="0.05" value="0.60">
+            </div>
+            <button type="submit" class="btn-primary" id="synth-submit-btn">
+              <span>SYNTHESIZE SPECTRUM</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 2L11 13M22 2L15 22L11 13M11 13L2 9L22 2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <div class="api-card presets-block">
+          <div class="card-title">
+            <span class="badge-api">GET</span>
+            <span class="mono">/api/presets</span>
+          </div>
+          <p class="card-text-sm">Synchronize custom atmospheric wave structures pre-compiled on our cloud backend.</p>
+          
+          <div class="preset-grid" id="preset-loading-container">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+
+          <div class="preset-grid hidden" id="presets-list-container">
+          </div>
+        </div>
+
+        <div class="console-block">
+          <div class="console-header">
+            <span class="mono">API DIAGNOSTICS LOG</span>
+            <button class="console-clear-btn" id="console-clear">CLEAR</button>
+          </div>
+          <div class="console-lines" id="console-lines">
+            <div class="line system-line">[SYS] Synthia core loaded. Ready for WebAudio initialization.</div>
+            <div class="line">[SYS] Awaiting audio engine activation...</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop active" id="welcome-modal">
+    <div class="modal-content">
+      <div class="modal-decor-lines">
+        <span class="line-1"></span>
+        <span class="line-2"></span>
+      </div>
+      <div class="brand-large">
+        <span class="pulse-glow"></span>
+        <h2>SYNTHIA</h2>
+        <p class="subtitle">PROCEDURAL FULL-STACK SOUNDSCAPE SYNTHESIZER</p>
+      </div>
+      <div class="intro-body">
+        <p>Welcome to Synthia. This interactive installation synthesizes beautiful custom spatial waves using the <strong>Web Audio API</strong> connected to real-time <strong>Node.js Serverless Functions</strong>.</p>
+        <p>Our serverless backend compiles mathematical synthesis configurations, filters, envelope vectors, and visual particles on Vercel dynamically.</p>
+        <div class="chrome-warning">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="16" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+          <span>Audio output requires direct user gesture to begin synthesis.</span>
+        </div>
+      </div>
+      <button class="btn-enter" id="btn-enter-app">
+        <span>INITIALIZE ENGINE & SYNC WITH API</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
